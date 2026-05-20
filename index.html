@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Data Studio — Excel Dashboard</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- SheetJS -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Ambient glow orbs ── -->
+  <div class="orb orb-gold"></div>
+  <div class="orb orb-blue"></div>
+
+  <!-- ── Upload Screen ── -->
+  <div id="upload-section">
+    <div class="upload-card">
+      <div class="wordmark">
+        <span class="wordmark-dot"></span>
+        Data Studio
+        <span class="wordmark-dot"></span>
+      </div>
+
+      <div class="upload-icon-wrap">
+        <i class="ti ti-table-import" aria-hidden="true"></i>
+      </div>
+
+      <h1>Visualize your data</h1>
+      <p>Upload any Excel file and instantly transform your spreadsheet into a live, interactive dashboard.</p>
+
+      <div class="upload-zone">
+        <input type="file" id="fileInput" accept=".xlsx, .xls" />
+        <div class="upload-zone-label">
+          <i class="ti ti-cloud-upload" aria-hidden="true"></i>
+          <span>Drop your .xlsx file here</span>
+          <span class="upload-btn-label">Browse files</span>
+        </div>
+      </div>
+
+      <p id="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- ── Dashboard ── -->
+  <div id="dashboard" style="display:none;">
+
+    <!-- Top Bar -->
+    <div id="dashboard-header">
+      <div class="header-left">
+        <span class="header-badge">Live</span>
+        <h2 id="sheet-title">Dashboard</h2>
+      </div>
+      <div class="header-right">
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          <span>Active</span>
+        </div>
+        <button id="reset-btn">
+          <i class="ti ti-upload" aria-hidden="true"></i>
+          New File
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div id="summary-cards"></div>
+
+    <!-- Controls -->
+    <div id="controls">
+      <div class="control-group">
+        <span class="control-label">X Axis</span>
+        <select id="x-axis-select"></select>
+      </div>
+      <div class="controls-divider"></div>
+      <div class="control-group">
+        <span class="control-label">Y Axis</span>
+        <select id="y-axis-select"></select>
+      </div>
+      <div class="controls-spacer"></div>
+      <button id="render-btn">
+        <i class="ti ti-chart-bar" aria-hidden="true"></i>
+        Render
+      </button>
+    </div>
+
+    <!-- Charts -->
+    <div id="charts-container">
+      <div class="chart-box">
+        <div class="chart-header">
+          <div class="chart-title-wrap">
+            <h3>Distribution</h3>
+            <span class="chart-type-badge">Bar</span>
+          </div>
+        </div>
+        <canvas id="barChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <div class="chart-header">
+          <div class="chart-title-wrap">
+            <h3>Breakdown</h3>
+            <span class="chart-type-badge">Pie</span>
+          </div>
+        </div>
+        <canvas id="pieChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div id="table-section">
+      <div class="table-header">
+        <h3><i class="ti ti-table" aria-hidden="true"></i> Data Preview</h3>
+        <span class="row-count" id="row-count-label">10 rows</span>
+      </div>
+      <div id="table-container"></div>
+    </div>
+
+  </div><!-- /#dashboard -->
+
+  <script src="app.js"></script>
+</body>
+</html>
